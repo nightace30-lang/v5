@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKY SOFTWARE | Ultimate Precision & Automation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter font family -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* CSS Değişkenleri */
+        :root {
+            --brand-purple: #a855f7;
+            --brand-dark: #050505;
+        }
+        /* Genel Stil Ayarları */
+        body {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        /* Arka Plan Efekti - Gelişmiş */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #2e1065 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        /* Navigasyon Çubuğu Sabitleme ve Gölgelendirme */
+        #navbar {
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        .nav-scrolled {
+            background-color: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        /* Neon Kartlar */
+        .product-card {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 10; /* Ürün kartlarını öne çıkarın */
+        }
+        .product-card:hover {
+            border-color: var(--brand-purple);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+            transform: translateY(-8px);
+        }
+        /* Buton Parlaması */
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+            transition: 0.3s;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
+            transform: scale(1.02);
+        }
+        /* Modal Animasyonu */
+        #discordModal {
+            display: none;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+        }
+        .modal-content {
+            animation: modalSlide 0.4s ease-out;
+        }
+        @keyframes modalSlide {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Parallax Etkisi için arka plan kayması */
+        @keyframes backgroundPan {
+            from { background-position: 0% 0%; }
+            to { background-position: 100% 100%; }
+        }
+        .feature-item {
+            position: relative;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+        .feature-item:hover {
+            background-color: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-5px);
+        }
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, rgba(168, 85, 247, 0) 0%, rgba(168, 85, 247, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+        .feature-item:hover::before {
+            opacity: 1;
+        }
+        /* Ürün Kartı Tag Animasyonu */
+        .product-tag {
+            animation: pulse-tag 2s infinite ease-in-out;
+        }
+        @keyframes pulse-tag {
+            0% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Efekti -->
+    <div class="bg-glow"></div>
+
+    <!-- Discord Modal -->
+    <div id="discordModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80" onclick="closeModal()"></div>
+        <div class="modal-content relative bg-[#0f0f0f] border border-purple-500/50 p-8 rounded-3xl max-w-md w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-purple-500" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            </div>
+            <h2 class="text-2xl font-black mb-3 italic">HAYDİ DISCORD'A!</h2>
+            <p class="text-gray-400 mb-8 leading-relaxed">Ürünlerimizi güvenle satın almak ve destek almak için resmi topluluğumuza katılın. Link aşağıda!</p>
+            <a href="https://discord.gg/gqzwb3Uwmk" target="_blank" class="block w-full bg-purple-600 hover:bg-purple-500 py-4 rounded-2xl font-bold text-lg tracking-wide btn-glow transition-all mb-4">SUNUCUYA KATIL</a>
+            <button onclick="closeModal()" class="text-zinc-500 hover:text-zinc-300 text-sm font-semibold tracking-widest uppercase">Pencereyi Kapat</button>
+        </div>
+    </div>
+
+    <!-- Navigasyon Çubuğu -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center font-black text-xl shadow-[0_0_15px_rgba(168,85,247,0.5)]">S</div>
+                <span class="text-xl font-black tracking-tighter uppercase">Sky Software</span>
+            </div>
+            <!-- Menü Linkleri -->
+            <div class="hidden md:flex gap-10 text-sm font-bold text-zinc-400 tracking-widest">
+                <a href="#home" class="hover:text-purple-500 transition">ANA SAYFA</a>
+                <a href="#features" class="hover:text-purple-500 transition">ÖZELLİKLER</a>
+                <a href="#products" class="hover:text-purple-500 transition">MAĞAZA</a>
+                <a href="https://discord.gg/gqzwb3Uwmk" target="_blank" class="hover:text-purple-500 transition">DESTEK</a>
+            </div>
+            <!-- Bağlan Butonu -->
+            <button onclick="openModal()" class="bg-white text-black px-6 py-2.5 rounded-full font-bold text-sm hover:bg-purple-500 hover:text-white transition-all shadow-xl">DISCORD</button>
+        </div>
+    </nav>
+
+    <!-- Ana Sayfa Bölümü (Hero) -->
+    <section id="home" class="max-w-5xl mx-auto px-6 pt-40 pb-24 text-center relative z-10">
+        <div class="inline-block px-4 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-400 text-xs font-bold tracking-[0.2em] mb-8 uppercase">
+            2026 Premium Automation Solutions
+        </div>
+        <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter italic uppercase">
+            ULTIMATE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-700">PRECISION.</span>
+        </h1>
+        <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
+            Hız için optimize edildi, hakimiyet için tasarlandı. Sektörün en gelişmiş otomasyon araçlarına tek tıkla ulaşın.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+            <a href="#products" class="bg-purple-600 px-12 py-5 rounded-2xl font-black text-sm tracking-widest btn-glow uppercase">Ürünleri Keşfet</a>
+            <a href="https://discord.gg/gqzwb3Uwmk" target="_blank" class="bg-zinc-900 border border-zinc-800 px-12 py-5 rounded-2xl font-black text-sm tracking-widest hover:bg-zinc-800 transition uppercase">Discord Link</a>
+        </div>
+    </section>
+
+    <!-- Neden Biz? Özellikler Bölümü -->
+    <section id="features" class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black italic uppercase tracking-tighter mb-2">Neden Sky Software?</h2>
+            <div class="h-1.5 w-24 bg-purple-600 rounded-full mx-auto"></div>
+            <p class="text-zinc-500 max-w-xl mx-auto mt-4">Piyasadaki en güvenilir ve en yüksek performanslı otomasyon yazılımlarını sunuyoruz.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Özellik 1: Yüksek Performans -->
+            <div class="feature-item p-8 rounded-3xl border border-zinc-800 flex flex-col items-start text-left bg-zinc-900/50">
+                <div class="text-3xl text-purple-500 mb-4">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 uppercase tracking-tight">Rakipsiz Hız</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Yazılımlarımız en yüksek performans ve hız için optimize edilmiştir. Rakiplerinizden her zaman bir adım önde olun.</p>
+            </div>
+            <!-- Özellik 2: Güvenlik ve Gizlilik -->
+            <div class="feature-item p-8 rounded-3xl border border-zinc-800 flex flex-col items-start text-left bg-zinc-900/50">
+                <div class="text-3xl text-purple-500 mb-4">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 uppercase tracking-tight">Maksimum Güvenlik</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Hesap güvenliğinizi ön planda tutarak, en yeni koruma önlemleriyle yazılımlarımızı sürekli güncelliyoruz.</p>
+            </div>
+            <!-- Özellik 3: 7/24 Destek -->
+            <div class="feature-item p-8 rounded-3xl border border-zinc-800 flex flex-col items-start text-left bg-zinc-900/50">
+                <div class="text-3xl text-purple-500 mb-4">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2 uppercase tracking-tight">Kesintisiz Destek</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Discord sunucumuz üzerinden 7/24 teknik destek ve anlık yardım alabilirsiniz. Sorunsuz kullanım garantisi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ürünler Bölümü -->
+    <section id="products" class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+        <div class="flex items-end justify-between mb-16">
+            <div>
+                <h2 class="text-4xl font-black italic uppercase tracking-tighter mb-2">Popüler Ürünler</h2>
+                <div class="h-1.5 w-24 bg-purple-600 rounded-full"></div>
+            </div>
+            <p class="text-zinc-500 text-sm font-bold hidden sm:block">TOPLAM 10+ AKTİF ÜRÜN</p>
+        </div>
+        <!-- Ürün Kartları Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="productGrid">
+        </div>
+    </section>
+
+    <!-- Harekete Geçirici Çağrı (CTA) Bölümü -->
+    <section class="max-w-4xl mx-auto px-6 py-20 text-center relative z-10">
+        <h2 class="text-4xl md:text-5xl font-black italic uppercase tracking-tighter mb-4">Hemen Katılın ve Avantajları Yakalayın</h2>
+        <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-medium leading-relaxed">
+            Sınırlı sayıda üretilen premium yazılımlarımıza erişmek için Discord sunucumuza katılın.
+        </p>
+        <a href="https://discord.gg/gqzwb3Uwmk" target="_blank" class="bg-purple-600 px-12 py-5 rounded-2xl font-black text-sm tracking-widest btn-glow uppercase text-white hover:bg-purple-500 transition-all">Discord'a Katıl</a>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="max-w-7xl mx-auto px-6 py-20 border-t border-zinc-900 text-center relative z-10">
+        <p class="text-zinc-500 font-bold tracking-widest text-xs uppercase mb-4">&copy; 2026 SKY SOFTWARE - ENGINEERED FOR DOMINANCE</p>
+        <div class="flex justify-center gap-6 text-zinc-600">
+            <!-- Twitter linki kaldırıldı -->
+            <a href="https://www.youtube.com/@Cloudz9-k9e" target="_blank" class="hover:text-purple-500 transition"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="https://discord.gg/gqzwb3Uwmk" class="hover:text-purple-500 transition"><i class="fab fa-discord"></i> Discord</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript Kodları -->
+    <script>
+        // Ürün Listesi
+        const products = [
+            { id: 1, name: "SonOyuncu Farm Bot (1 Kat : 1dk)", info: "Yeni Sürüm - Yüksek Hız(Stabil) - 3 Günlük Lisans", price: "250 ₺", tag: "BEST SELLER", icon: "🤖" },
+            { id: 2, name: "SonOyuncu Farm Bot (1 Kat : 2.30dk)", info: "Eski Sürüm - Stabil Sürüm - 3 Günlük Lisans", price: "150 ₺", tag: "POPULEAR", icon: "⚙️" },
+            { id: 3, name: "SonOyuncu Çiftçi Bot", info: "Otomatik Satış - 3 Günlük Lisans", price: "50 ₺", tag: null, icon: "👨‍🌾" },
+            { id: 4, name: "Resident Evil Requiem (RE9)", info: "Bypass", price: "2 $", tag: "HOT", icon: "☣️" },
+            { id: 5, name: "Discord Double Counter Bypass", info: "Ömür Boyu - LifeTime Sürüm", price: "2 $", tag: "TOOL", icon: "🛡️" },
+            { id: 6, name: "Rocket League LagSwitch", info: "Week 1 - Rakipsiz Gecikme", price: "10 $", tag: "VIP", icon: "⚡" },
+            { id: 7, name: "Rocket League AI Bot", info: "Gelişmiş Yapay Zeka Desteği", price: "COMING SOON", tag: "DEVELOPING", icon: "🏎️", disabled: true },
+            { id: 8, name: "Capcut Pro Bypass", info: "Life Time Full Erişim", price: "3 $", tag: "EDIT", icon: "🎬" },
+            { id: 9, name: "Steam All Games Bypass", info: "Tüm Kütüphane - Life Time", price: "20 $", tag: "GOD MODE", icon: "👑" },
+            { id: 10, name: "Steam Offline Account", info: "İstediğiniz Oyunun Hesabı", price: "5 $", tag: "NEW", icon: "🎮" },
+            { id: 11, name: "Pek Yakında", info: "Pek Yakında", price: "50 ₺", tag: "NEW", icon: "⛏️" },
+            { id: 12, name: "Pek Yakında", info: "Pek Yakında", price: "10 $", tag: "VIP", icon: "🔮" },
+        ];
+
+        const grid = document.getElementById('productGrid');
+
+        // Ürünleri Ekrana Basma Fonksiyonu
+        function renderProducts() {
+            grid.innerHTML = ''; // Önceki içeriği temizle
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = `product-card p-8 rounded-[2.5rem] relative overflow-hidden flex flex-col ${p.disabled ? 'opacity-50' : ''}`;
+                card.innerHTML = `
+                    ${p.tag ? `<div class="absolute -right-8 top-6 bg-purple-600 text-[10px] font-black px-10 py-1 rotate-45 uppercase tracking-widest shadow-xl product-tag">${p.tag}</div>` : ''}
+                    <div class="text-5xl mb-6">${p.icon}</div>
+                    <h3 class="text-xl font-extrabold mb-2 uppercase tracking-tight">${p.name}</h3>
+                    <p class="text-zinc-500 text-sm font-semibold mb-8">${p.info}</p>
+                    <div class="mt-auto flex items-center justify-between pt-6 border-t border-zinc-800/50">
+                        <span class="text-2xl font-black text-purple-400 italic">${p.price}</span>
+                        <button onclick="${p.disabled ? '' : 'openModal()'}"
+                                class="px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest transition-all
+                                ${p.disabled ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed' : 'bg-white text-black hover:bg-purple-600 hover:text-white shadow-lg active:scale-95'}">
+                            ${p.disabled ? 'Yakında' : 'Satın Al'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal Kontrolleri
+        function openModal() {
+            document.getElementById('discordModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('discordModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navigasyon Çubuğu Scroll Efekti
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Sayfa yüklendiğinde ürünleri render et
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
